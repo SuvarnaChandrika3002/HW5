@@ -5,14 +5,13 @@ from app.history import LoggingObserver, AutoSaveObserver
 from app.calculator import Calculator
 from app.calculator_config import CalculatorConfig
 
-# Sample setup for mock calculation
+
 calculation_mock = Mock(spec=Calculation)
 calculation_mock.operation = "addition"
 calculation_mock.operand1 = 5
 calculation_mock.operand2 = 3
 calculation_mock.result = 8
 
-# Test cases for LoggingObserver
 
 @patch('logging.info')
 def test_logging_observer_logs_calculation(logging_info_mock):
@@ -25,9 +24,9 @@ def test_logging_observer_logs_calculation(logging_info_mock):
 def test_logging_observer_no_calculation():
     observer = LoggingObserver()
     with pytest.raises(AttributeError):
-        observer.update(None)  # Passing None should raise an exception as there's no calculation
+        observer.update(None) 
 
-# Test cases for AutoSaveObserver
+
 
 def test_autosave_observer_triggers_save():
     calculator_mock = Mock(spec=Calculator)
@@ -57,11 +56,11 @@ def test_autosave_observer_does_not_trigger_save_when_disabled():
     observer.update(calculation_mock)
     calculator_mock.save_history.assert_not_called()
 
-# Additional negative test cases for AutoSaveObserver
+
 
 def test_autosave_observer_invalid_calculator():
     with pytest.raises(TypeError):
-        AutoSaveObserver(None)  # Passing None should raise a TypeError
+        AutoSaveObserver(None)  
 
 def test_autosave_observer_no_calculation():
     calculator_mock = Mock(spec=Calculator)
@@ -70,4 +69,4 @@ def test_autosave_observer_no_calculation():
     observer = AutoSaveObserver(calculator_mock)
     
     with pytest.raises(AttributeError):
-        observer.update(None)  # Passing None should raise an exception
+        observer.update(None) 

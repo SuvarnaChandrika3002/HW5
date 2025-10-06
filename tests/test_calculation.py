@@ -109,24 +109,14 @@ def test_equality():
     assert calc1 != calc3
 
 
-# New Test to Cover Logging Warning
 def test_from_dict_result_mismatch(caplog):
-    """
-    Test the from_dict method to ensure it logs a warning when the saved result
-    does not match the computed result.
-    """
-    # Arrange
     data = {
         "operation": "Addition",
         "operand1": "2",
         "operand2": "3",
-        "result": "10",  # Incorrect result to trigger logging.warning
+        "result": "10",
         "timestamp": datetime.now().isoformat()
     }
-
-    # Act
     with caplog.at_level(logging.WARNING):
         calc = Calculation.from_dict(data)
-
-    # Assert
     assert "Loaded calculation result 10 differs from computed result 5" in caplog.text
